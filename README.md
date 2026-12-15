@@ -34,6 +34,10 @@ python -m unittest discover -s tests -v
 
 Compare [west](examples/west.json) and [east](examples/east.json). They share one longitude boundary. Change an evidence label to an unknown value and rerun the tests to see the contract reject it. Restore the example before submitting changes. The examples contain metadata only.
 
+## Distributed scene nodes
+
+Each node can serve just one block. Host static files following the [scene node protocol](docs/scene-node.md) or use the [reference implementation](server/README.md). Run `python -m server.scene_node demo` from the repository root for two neighboring regions and a backup. The prototype uses configured origins and pins. No public network or on-chain finality is live.
+
 ## Proposed components
 
 | Area | Starting point |

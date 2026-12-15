@@ -2,7 +2,7 @@
 
 # Proposed architecture
 
-Only the [manifest draft](docs/world-protocol.md), examples and repository checks exist. The following components are planned.
+The [manifest draft](docs/world-protocol.md), fixtures, checks and a [scene node prototype](docs/scene-node.md) exist. Other components are planned.
 
 ## Module map
 
@@ -15,7 +15,7 @@ Only the [manifest draft](docs/world-protocol.md), examples and repository check
 | [geo](geo/) | Transform WGS84 coordinates and index region boundaries. |
 | [validator](validator/) | Check manifests, spatial invariants and publication readiness. |
 | [integration](integration/) | Resolve overlaps, track revisions and build 3D Tiles. |
-| [server](server/) | Expose revision and review APIs backed by PostgreSQL and PostGIS. |
+| [server](server/) | Serve and verify small scene replicas. PostgreSQL and PostGIS review APIs are planned. |
 | [web](web/) | Explore CesiumJS streaming and optional WebGPU rendering. |
 | [sdk](sdk/) | Read manifests and expose engine-independent scene access. |
 

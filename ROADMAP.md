@@ -20,3 +20,5 @@ Prototype concurrent edits, conflict review, withdrawal, rollback and a self-hos
 ## M3 · Regional streaming — planned
 
 Benchmark tile generation, memory and loading latency. Verify one scene in two clients. Consider larger deployments only after reviewing privacy, maintenance cost and local restrictions.
+
+The [node prototype](server/README.md) supports single-model delivery. Next test discovery, revocation, outage recovery and multi-tile streaming across independent operators.

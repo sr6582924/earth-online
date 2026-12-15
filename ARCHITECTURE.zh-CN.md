@@ -2,7 +2,7 @@
 
 # 技术架构提案
 
-目前已有[区域清单草案](docs/world-protocol.zh-CN.md)、示例和仓库检查。以下组件均在规划中。
+目前已有[区域清单草案](docs/world-protocol.zh-CN.md)、示例、仓库检查和[场景节点原型](docs/scene-node.zh-CN.md)。其余组件仍在规划中。
 
 ## 模块一览
 
@@ -15,7 +15,7 @@
 | [geo](geo/README.zh-CN.md) | 转换 WGS84 坐标，为区域边界建立索引。 |
 | [validator](validator/README.zh-CN.md) | 检查区域清单、空间约束和发布条件。 |
 | [integration](integration/README.zh-CN.md) | 处理重叠区域，跟踪修订版本并生成 3D Tiles。 |
-| [server](server/README.zh-CN.md) | 基于 PostgreSQL 和 PostGIS 提供版本与审核接口。 |
+| [server](server/README.zh-CN.md) | 提供小型场景副本并校验下载。计划基于 PostgreSQL 和 PostGIS 提供版本与审核接口。 |
 | [web](web/README.zh-CN.md) | 探索 CesiumJS 流式加载和可选的 WebGPU 渲染。 |
 | [sdk](sdk/README.zh-CN.md) | 读取区域清单，提供独立于引擎的场景访问接口。 |
 
