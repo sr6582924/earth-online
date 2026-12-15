@@ -42,6 +42,10 @@ python -m unittest discover -s tests -v
 
 [技术架构](ARCHITECTURE.md)允许替换模型和引擎。[世界描述协议](docs/world-protocol.md)拟作为各个分支和独立部署之间的交换规范。
 
+## 地图版本如何入选
+
+[治理提案](docs/governance.zh-CN.md)通过共享任务预告减少重复绘制。同一地物出现竞争版本时，由独立审核者投票，仅将胜出版本的摘要写入联盟链，不发行代币。[本地模拟](tests/test_governance.py)演示了规则，投票服务与区块链均未上线。
+
 ## 参与建设
 
 从[首批任务](docs/starter-issues.md)中选择一个小改动，说明如何验证结果，并遵循[贡献指南](CONTRIBUTING.md)与[行为准则](CODE_OF_CONDUCT.md)。敏感问题请按[安全政策](SECURITY.md)私下报告。

@@ -26,6 +26,10 @@ Only the [manifest draft](docs/world-protocol.md), examples and repository check
 5. **Integrate.** A Python or Rust service could index footprints in PostGIS and keep large objects in content-addressed storage. Query neighbors, transform into one local frame and compare overlapping footprints, seam heights and duplicate IDs. Send conflicting observations to review. Publish an immutable tile set only after all affected neighbors pass. Swap a version pointer atomically so rollback restores the previous set.
 6. **Deliver.** A CesiumJS viewer or a UE5 adapter could consume 3D Tiles and GLB with a companion manifest. Preserve attribution, evidence and selection IDs across levels of detail. Test GPU-specific paths separately.
 
+## Proposed publication decision
+
+The [governance draft](docs/governance.md) separates task discovery in PostGIS from version selection and blockchain finality. For a contested change, prepare both candidate tile sets privately during integration. Publish the selected build only after finality and a successful base revision check. The governance record lives outside the region 0.1 schema.
+
 ## Deployment boundaries
 
 Start with local files and a command-line runner. A fork should be able to replace inference, storage and rendering independently. Keep engine-specific assets outside the exchange contract. Cache outputs by input digest, tool version and configuration. Record random seeds where supported and test reproducibility with tolerances.

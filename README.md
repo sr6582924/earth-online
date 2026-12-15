@@ -42,6 +42,10 @@ Compare [west](examples/west.json) and [east](examples/east.json). They share on
 
 These are candidates. The [architecture](ARCHITECTURE.md) keeps model and engine adapters replaceable. The [world description protocol](docs/world-protocol.md) is the proposed common contract for forks and independent deployments.
 
+## Choosing a map revision
+
+The [governance proposal](docs/governance.md) uses shared task notices to reduce duplicate mapping. Independent reviewers vote on competing versions of the same feature. Only the winning revision would be anchored on a permissioned blockchain, without a token. [Local simulations](tests/test_governance.py) illustrate the rules. No voting service or chain is live.
+
 ## Join the project
 
 Start with the [starter tasks](docs/starter-issues.md). Pick a small change, explain how to verify it and follow the [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md). Report sensitive concerns [privately](SECURITY.md).
