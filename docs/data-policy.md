@@ -1,3 +1,5 @@
+**English** · [简体中文](data-policy.zh-CN.md)
+
 # Data and asset policy
 
 Keep real captures outside this repository. Use fictional metadata in examples. A public URL or an AI transformation is insufficient evidence of permission.

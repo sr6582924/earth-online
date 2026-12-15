@@ -1,3 +1,5 @@
+**English** · [简体中文](CODE_OF_CONDUCT.zh-CN.md)
+
 # Community conduct
 
 This policy covers repository activity, project events and public representation. Welcome contributors across languages, experience levels, identities and regions. Critique ideas with evidence, credit sources and respect requests to stop.

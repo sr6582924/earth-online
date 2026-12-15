@@ -1,4 +1,4 @@
-"""Illustrative two-candidate rules for pre-screened, synthetic inputs."""
+"""Illustrative two-candidate rules for pre-screened, synthetic inputs. / 使用预审过的合成数据模拟双候选规则。"""
 
 import unittest
 
@@ -6,7 +6,7 @@ from test_examples import read_json
 
 
 def route(left, right):
-    # Scope has already been resolved by a hypothetical spatial review.
+    # Scope has already been resolved by a hypothetical spatial review. / 假设已通过空间审核确定地物范围。
     if left["scope"] != right["scope"]:
         return "independent"
     if left["base"] != right["base"]:
@@ -15,15 +15,15 @@ def route(left, right):
 
 
 def winner(panel, authors, ballots, *, base, current):
-    """Assume voting has closed and independent review has cleared both options."""
+    """Assume voting has closed and independent review has cleared both options. / 假设投票结束且两项候选都通过独立审核。"""
     if len(set(panel)) != 5 or len(panel) != 5 or set(panel) & set(authors):
-        raise ValueError("Invalid panel")
+        raise ValueError("Invalid panel / 无效的评审名单")
     if base != current:
         return None
     votes = {}
     for person, choice in ballots:
         if person in panel and choice in ("A", "B"):
-            votes.setdefault(person, choice)  # First valid vote is final.
+            votes.setdefault(person, choice)  # First valid vote is final. / 以首张有效票为准。
     a = list(votes.values()).count("A")
     b = len(votes) - a
     if len(votes) < 3 or a == b:

@@ -1,10 +1,12 @@
+**English** · [简体中文](CONTRIBUTING.zh-CN.md)
+
 # Contributing to Earth Online
 
 Choose a [starter task](docs/starter-issues.md) or propose a change. Search existing issues first. Comment with your intended scope so others can coordinate. Use Discussions for exploratory questions when available.
 
 1. Fork the repository, clone your fork and branch from main.
 2. Follow the [local test instructions](README.md). A virtual environment created with `python -m venv .venv` keeps dependencies isolated.
-3. Keep changes focused. For protocol changes, include a compatibility note, positive and negative fixtures and updated documentation. Keep the two READMEs aligned.
+3. Keep changes focused. For protocol changes, include a compatibility note, positive and negative fixtures and updated documentation. Keep English and Simplified Chinese documentation in sync.
 4. Run the tests and `git diff --check`. Open a pull request with the motivation, evidence and remaining limitations. Describe any AI-assisted changes you verified.
 5. Respond to review and keep planned behavior clearly labeled. Maintainers should verify tests, rights and compatibility before merging.
 

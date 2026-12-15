@@ -10,6 +10,8 @@ Earth Online aims to build a continuous, interactive 3D Earth from independently
 
 > **Design stage.** This repository contains proposals, a draft JSON Schema, synthetic examples and project checks. There is no upload service, working reconstruction pipeline, viewer or hosted world. Please keep real captures private.
 
+[Roadmap](ROADMAP.md) · [Architecture](ARCHITECTURE.md) · [Protocol](docs/world-protocol.md) · [Voting](docs/governance.md) · [Contributing](CONTRIBUTING.md) · [Agent guide](AGENTS.md)
+
 ## From a photograph to a shared street
 
 1. **Describe a place.** A contributor would supply permitted photos, video, GPS observations and a short description. The proposed intake step would remove sensitive metadata and record rights before processing.
@@ -22,6 +24,8 @@ Our [first milestone](ROADMAP.md) is a repeatable photo-to-building workflow and
 ## Explore the design locally
 
 From the repository root with Python 3.10+ and pip, run the following commands in a virtual environment.
+
+[Examples](examples/README.md) · [Schema](schema/README.md) · [Tests](tests/README.md)
 
 ```sh
 python -m pip install -r tests/requirements.txt
@@ -52,4 +56,4 @@ Start with the [starter tasks](docs/starter-issues.md). Pick a small change, exp
 
 ## Reuse and attribution
 
-Original code and documentation are under [Apache-2.0](LICENSE). Map databases, captures, textures and 3D assets need separate rights records. Commercial use, redistribution and cross-engine reuse depend on all applicable terms. See [data policy](docs/data-policy.md) before importing anything. This is an independent project.
+Original code and documentation are under [Apache-2.0](LICENSE) ([中文参考译文](docs/apache-2.0.zh-CN.md)). Map databases, captures, textures and 3D assets need separate rights records. Commercial use, redistribution and cross-engine reuse depend on all applicable terms. See [data policy](docs/data-policy.md) before importing anything. This is an independent project.

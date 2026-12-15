@@ -1,3 +1,5 @@
+**English** · [简体中文](ROADMAP.zh-CN.md)
+
 # Roadmap
 
 No release dates are committed. The current foundation includes documentation, a draft schema, two synthetic manifests and tests.

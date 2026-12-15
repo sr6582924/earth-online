@@ -1,6 +1,6 @@
-# Map revision voting · draft 1
+**English** · [简体中文](governance.zh-CN.md)
 
-[简体中文](governance.zh-CN.md)
+# Map revision voting · draft 1
 
 Design only. No token, trading, mining or voting by wealth. The pilot covers two competing edits. A chain records the accepted decision. It cannot verify what exists on the ground.
 

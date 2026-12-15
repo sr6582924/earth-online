@@ -1,3 +1,5 @@
+**English** · [简体中文](world-protocol.zh-CN.md)
+
 # World description protocol · 0.1 draft
 
 Each UTF-8 JSON document describes one region revision. The [schema](../schema/region.schema.json) defines the wire shape. Unknown fields and versions fail validation. Breaking revisions should include migration examples.

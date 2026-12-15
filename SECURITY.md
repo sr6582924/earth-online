@@ -1,3 +1,5 @@
+**English** · [简体中文](SECURITY.zh-CN.md)
+
 # Security and sensitive data
 
 There are no supported releases yet. Reports about the main branch, workflows, asset handling or accidental disclosures are welcome.

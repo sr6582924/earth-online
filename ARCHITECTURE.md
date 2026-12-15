@@ -1,3 +1,5 @@
+**English** · [简体中文](ARCHITECTURE.zh-CN.md)
+
 # Proposed architecture
 
 Only the [manifest draft](docs/world-protocol.md), examples and repository checks exist. The following components are planned.
