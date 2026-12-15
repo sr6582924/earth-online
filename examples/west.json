@@ -1,0 +1,28 @@
+{
+  "version": "0.1",
+  "region": "demo-west",
+  "revision": 1,
+  "bounds": [
+    0,
+    0,
+    0.001,
+    0.001
+  ],
+  "assets": [
+    {
+      "id": "fixture",
+      "kind": "metadata",
+      "source": "Handwritten synthetic example",
+      "license": "Apache-2.0",
+      "attribution": "Earth Online contributors"
+    }
+  ],
+  "features": [
+    {
+      "id": "west-building",
+      "asset": "fixture",
+      "evidence": "synthetic",
+      "review": "pending"
+    }
+  ]
+}
