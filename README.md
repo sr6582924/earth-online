@@ -34,6 +34,10 @@ python -m unittest discover -s tests -v
 
 Compare [west](examples/west.json) and [east](examples/east.json). They share one longitude boundary. Change an evidence label to an unknown value and rerun the tests to see the contract reject it. Restore the example before submitting changes. The examples contain metadata only.
 
+## Try Starport Plaza
+
+Use the [offline 2D mall](web/README.md) to earn game coins, try on a jacket, simulate an order and watch an original short with a mock ticket. The [experience extension](docs/experiences.md) associates activities with a building. No real payments, shipping or commercial streams are involved.
+
 ## Distributed scene nodes
 
 Each node can serve just one block. Host static files following the [scene node protocol](docs/scene-node.md) or use the [reference implementation](server/README.md). Run `python -m server.scene_node demo` from the repository root for two neighboring regions and a backup. The prototype uses configured origins and pins. No public network or on-chain finality is live.

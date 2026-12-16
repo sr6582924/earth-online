@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "region",
+    "feature",
+    "id",
+    "title",
+    "quest",
+    "shop",
+    "cinema",
+    "badgeCoins"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "1"
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "feature": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "title": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "quest": {
+      "type": "object",
+      "required": [
+        "name",
+        "route",
+        "coins"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "route": {
+          "const": [
+            "lobby",
+            "shop",
+            "cinema"
+          ]
+        },
+        "coins": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      }
+    },
+    "shop": {
+      "type": "object",
+      "required": [
+        "sku",
+        "product",
+        "priceFen",
+        "colors",
+        "sizes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sku": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "product": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "priceFen": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "sizes": {
+          "const": [
+            "S",
+            "M",
+            "L"
+          ]
+        }
+      }
+    },
+    "cinema": {
+      "type": "object",
+      "required": [
+        "film",
+        "onlineFen",
+        "hallFen"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "film": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "onlineFen": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "hallFen": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      }
+    },
+    "badgeCoins": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "version": "1",
+  "region": "demo-east",
+  "feature": "east-building",
+  "id": "harbor-01",
+  "title": [
+    "星港广场",
+    "Starport Plaza"
+  ],
+  "quest": {
+    "name": [
+      "赶上首映",
+      "Before the premiere"
+    ],
+    "route": [
+      "lobby",
+      "shop",
+      "cinema"
+    ],
+    "coins": 60
+  },
+  "shop": {
+    "sku": "H01",
+    "product": [
+      "海风夹克",
+      "Harbor jacket"
+    ],
+    "priceFen": 19900,
+    "colors": [
+      "#ed6946",
+      "#1da89a",
+      "#8462ce"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  "cinema": {
+    "film": [
+      "月光航线",
+      "Moon Crossing"
+    ],
+    "onlineFen": 990,
+    "hallFen": 3900
+  },
+  "badgeCoins": 20
+}

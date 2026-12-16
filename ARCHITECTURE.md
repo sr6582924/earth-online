@@ -2,7 +2,7 @@
 
 # Proposed architecture
 
-The [manifest draft](docs/world-protocol.md), fixtures, checks and a [scene node prototype](docs/scene-node.md) exist. Other components are planned.
+The [manifest draft](docs/world-protocol.md), fixtures, checks and a [scene node prototype](docs/scene-node.md) exist. The web folder includes a 2D interactive prototype. Remaining components are planned.
 
 ## Module map
 
@@ -16,7 +16,7 @@ The [manifest draft](docs/world-protocol.md), fixtures, checks and a [scene node
 | [validator](validator/) | Check manifests, spatial invariants and publication readiness. |
 | [integration](integration/) | Resolve overlaps, track revisions and build 3D Tiles. |
 | [server](server/) | Serve and verify small scene replicas. PostgreSQL and PostGIS review APIs are planned. |
-| [web](web/) | Explore CesiumJS streaming and optional WebGPU rendering. |
+| [web](web/) | Offline [mall experiment](docs/experiences.md). CesiumJS and WebGPU are planned. |
 | [sdk](sdk/) | Read manifests and expose engine-independent scene access. |
 
 ## One reconstruction job

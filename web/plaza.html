@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>Earth Online · 星港广场 / Starport Plaza</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101522;
+      color: #f9f5ec;
+      font:
+        16px/1.6 system-ui,
+        "Microsoft YaHei",
+        sans-serif;
+    }
+    main {
+      width: min(1130px, 95%);
+      margin: auto;
+    }
+    header,
+    footer,
+    .row,
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      padding: 22px 0;
+      font-weight: 750;
+      letter-spacing: 0.08em;
+    }
+    header b {
+      color: #86e7d1;
+      font-size: 21px;
+    }
+    .spacer {
+      flex: 1;
+    }
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #525e76;
+      border-radius: 11px;
+      background: #262f43;
+      padding: 9px 16px;
+      cursor: pointer;
+    }
+    button:hover,
+    button:focus-visible,
+    button.active {
+      border-color: #95f8dd;
+      color: #9fffe3;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    small,
+    footer {
+      color: #aebcd1;
+      font-size: 13px;
+    }
+    #score {
+      color: #ffda79;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: clamp(22px, 3.6vw, 38px);
+      letter-spacing: 0.03em;
+    }
+    #stage {
+      overflow: hidden;
+      border-radius: 22px;
+      position: relative;
+      background: #423c70;
+    }
+    #city {
+      display: block;
+      width: 100%;
+    }
+    nav {
+      position: absolute;
+      bottom: 4%;
+      left: 0;
+      width: 100%;
+      gap: 0;
+    }
+    nav div {
+      width: 33.33%;
+      text-align: center;
+    }
+    nav button {
+      background: #14182bea;
+      border-radius: 30px;
+      font-weight: 650;
+      padding: 8px 17px;
+      box-shadow: 0 3px 12px #0b102366;
+    }
+    nav button.active {
+      background: #96efd4;
+      color: #152734;
+    }
+    section {
+      background: #1b2233;
+      border-radius: 20px;
+      margin: 16px 0;
+      padding: 24px;
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    article {
+      flex: 1;
+      min-width: 0;
+    }
+    p {
+      color: #c0cce0;
+    }
+    strong {
+      color: #93ecd2;
+      font-size: 14px;
+    }
+    h2 {
+      font-size: 23px;
+    }
+    .primary {
+      color: #101c2c;
+      background: #96efd4;
+      border: 1px solid transparent;
+      font-weight: bold;
+    }
+    .primary:hover,
+    .primary:focus-visible {
+      background: #befae9;
+      color: #112237;
+    }
+    #avatar {
+      width: 150px;
+      background: radial-gradient(#4f5c78, #2c364d);
+      border-radius: 15px;
+    }
+    #screen {
+      width: min(50%, 420px);
+      border-radius: 12px;
+      background: #111;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    #controls {
+      margin: 12px 0;
+    }
+    .swatch {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border: 3px solid #1b2233;
+      border-radius: 50%;
+    }
+    .swatch.active {
+      outline: 2px solid white;
+    }
+    footer {
+      padding: 0 3px 20px;
+    }
+    footer button {
+      font-size: 13px;
+      padding: 5px 12px;
+    }
+    @media (max-width: 680px) {
+      header {
+        font-size: 13px;
+        padding: 14px 0;
+        gap: 7px;
+      }
+      header button {
+        padding: 6px 10px;
+      }
+      header small {
+        display: none;
+      }
+      nav {
+        position: static;
+        background: #22283b;
+        padding: 8px 0;
+      }
+      nav button {
+        font-size: 13px;
+        padding: 6px 10px;
+      }
+      section {
+        padding: 16px;
+        gap: 14px;
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+      #screen {
+        width: 100%;
+      }
+      #avatar {
+        width: 92px;
+      }
+      article {
+        min-width: 180px;
+      }
+      button {
+        font-size: 14px;
+        padding: 9px;
+      }
+      h2 {
+        font-size: 20px;
+      }
+      .row {
+        gap: 8px;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <b>◎</b> EARTH ONLINE <small>DEMO-EAST　/　01</small
+      ><span class="spacer"></span><span id="score"></span
+      ><button id="lang"></button>
+    </header>
+    <div class="row">
+      <h1 id="title"></h1>
+      <span class="spacer"></span><small id="status"></small>
+    </div>
+    <div id="stage">
+      <canvas id="city" width="1440" height="484"></canvas>
+      <nav id="places"></nav>
+    </div>
+    <section>
+      <canvas hidden id="avatar" width="300" height="380"></canvas
+      ><canvas hidden id="screen" width="720" height="405"></canvas>
+      <article>
+        <strong id="label"></strong>
+        <h2 id="heading"></h2>
+        <p id="desc" aria-live="polite"></p>
+        <div id="controls" class="row"></div>
+        <div id="actions" class="row"></div>
+      </article>
+    </section>
+    <footer>
+      <span id="notice"></span><span class="spacer"></span
+      ><button id="reset"></button>
+    </footer>
+  </main>
+  <script type="application/json" id="spec">
+    {
+      "version": "1",
+      "region": "demo-east",
+      "feature": "east-building",
+      "id": "harbor-01",
+      "title": ["星港广场", "Starport Plaza"],
+      "quest": {
+        "name": ["赶上首映", "Before the premiere"],
+        "route": ["lobby", "shop", "cinema"],
+        "coins": 60
+      },
+      "shop": {
+        "sku": "H01",
+        "product": ["海风夹克", "Harbor jacket"],
+        "priceFen": 19900,
+        "colors": ["#ed6946", "#1da89a", "#8462ce"],
+        "sizes": ["S", "M", "L"]
+      },
+      "cinema": {
+        "film": ["月光航线", "Moon Crossing"],
+        "onlineFen": 990,
+        "hallFen": 3900
+      },
+      "badgeCoins": 20
+    }
+  </script>
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id),
+      spec = JSON.parse($("spec").textContent);
+    const { quest, shop, cinema } = spec;
+    let en = 0,
+      place = 0,
+      step = 0,
+      color = 0,
+      size = 1,
+      badge = false,
+      order = null,
+      ticket = false,
+      confirming = false,
+      playing = false,
+      frame = 0;
+    const t = (cn, english) => (en ? english : cn);
+    const cash = (fen) => "¥" + (fen / 100).toFixed(2);
+    const coins = () =>
+      (step === 3 ? quest.coins : 0) - (badge ? spec.badgeCoins : 0);
+    function brush(canvas) {
+      const c = canvas.getContext("2d");
+      function box(x, y, w, h, fill) {
+        c.fillStyle = fill;
+        c.fillRect(x, y, w, h);
+      }
+      function dot(x, y, r, fill) {
+        c.fillStyle = fill;
+        c.beginPath();
+        c.arc(x, y, r, 0, Math.PI * 2);
+        c.fill();
+      }
+      function poly(fill, ...pts) {
+        c.fillStyle = fill;
+        c.beginPath();
+        for (let i = 0; i < pts.length; i += 2) c.lineTo(pts[i], pts[i + 1]);
+        c.closePath();
+        c.fill();
+      }
+      function gradient(y, h, ...colors) {
+        let g = c.createLinearGradient(0, y, 0, y + h);
+        colors.forEach((s, i) => g.addColorStop(i / (colors.length - 1), s));
+        return g;
+      }
+      function text(s, x, y, n, fill) {
+        c.font = "bold " + n + "px system-ui";
+        c.textAlign = "center";
+        c.fillStyle = fill;
+        c.fillText(s, x, y);
+      }
+      return { c, box, dot, poly, gradient, text };
+    }
+    function person(b, x, y, k) {
+      const { c, box, dot, poly } = b;
+      c.save();
+      c.translate(x, y);
+      c.scale(k, k);
+      c.fillStyle = "#0c152750";
+      c.beginPath();
+      c.ellipse(0, -4, 56, 9, 0, 0, 7);
+      c.fill();
+      for (const i of [-1, 1]) {
+        box(i * 21 - 16, -86, 32, 74, "#1b233b");
+        box(i * 23 - 19, -16, 38, 13, "#f8ebc8");
+      }
+      const w = 39 + size * 5,
+        col = shop.colors[color];
+      for (const i of [-1, 1]) {
+        dot(i * (w + 9), -92, 11, "#f0ad82");
+        poly(
+          col,
+          i * (w - 4),
+          -166,
+          i * (w + 12),
+          -150,
+          i * (w + 23),
+          -103,
+          i * (w + 1),
+          -95,
+          i * (w - 6),
+          -125,
+        );
+      }
+      box(-w, -167, w * 2, 90, col);
+      box(-w, -85, w * 2, 9, "#151a3655");
+      box(-2, -166, 4, 89, "#fff1c1");
+      poly("#ffffff50", -w, -167, 0, -139, w, -167, 24, -175, -24, -175);
+      dot(0, -202, 39, "#34213a");
+      dot(0, -196, 33, "#ffbf90");
+      poly(
+        "#34213a",
+        -36,
+        -215,
+        -9,
+        -242,
+        32,
+        -226,
+        34,
+        -195,
+        12,
+        -216,
+        -30,
+        -202,
+      );
+      for (let i of [-1, 1]) dot(i * 13, -193, 3, "#28213b");
+      box(-6, -181, 12, 2, "#b75a55");
+      if (badge) {
+        dot(23, -132, 11, "#ffde6e");
+        dot(23, -132, 5, "#fffbe0");
+      }
+      if (step === 2) {
+        dot(-48, -106, 24, "#24334c");
+        for (let i = 0; i < 5; i++)
+          dot(
+            -48 + 13 * Math.cos(i * 1.257),
+            -106 + 13 * Math.sin(i * 1.257),
+            5,
+            "#acccdb",
+          );
+      }
+      c.restore();
+    }
+    function city() {
+      const b = brush($("city")),
+        { box, dot, poly, gradient, text } = b;
+      box(0, 0, 1440, 484, gradient(0, 285, "#493a82", "#ed8993", "#ffcc83"));
+      dot(450, 96, 53, "#fff1b6");
+      for (let i = 0; i < 88; i++)
+        dot((i * 829) % 1440, (i * i * 47) % 130, 1 + (i % 2), "#fff8db90");
+      for (let i = 0; i < 39; i++) {
+        let x = i * 39 - 18,
+          y = 26 + ((i * 73) % 110);
+        box(x, y, 37, 210, "#514271");
+        for (let j = 0; j < 5; j++)
+          box(x + 7, y + j * 17 + 10, 14, 4, "#ffe59c88");
+      }
+      box(0, 310, 1440, 180, gradient(310, 165, "#584169", "#1a233c"));
+      for (let x = -1000; x < 2500; x += 165)
+        poly("#9289aa45", 720 + (x - 720) * 0.4, 310, x, 484, x + 3, 484);
+      for (let y of [332, 356, 390, 438]) box(0, y, 1440, 2, "#9992ac48");
+      for (let i = 0; i < 3; i++) {
+        const x = 240 + i * 480,
+          top = [119, 73, 106][i],
+          a = ["#ffd28a", "#88f4da", "#ff95a5"][i];
+        box(x - 221, top, 442, 318 - top, "#262642");
+        box(x - 216, top + 6, 432, 5, a);
+        box(x - 194, top + 20, 388, 55, "#353250");
+        text(
+          ["PORT  01", "TIDE  STUDIO", "LUNA  CINEMA"][i],
+          x,
+          top + 59,
+          32,
+          a,
+        );
+        box(
+          x - 198,
+          top + 82,
+          396,
+          227 - top,
+          gradient(top + 82, 170, "#66597a", a),
+        );
+        for (let d of [-1, 1]) {
+          let p = x + d * 138;
+          box(p - 53, top + 90, 106, 207 - top, "#2a294b85");
+          if (i === 1) {
+            poly(
+              shop.colors[d === 1 ? 1 : 0],
+              p - 19,
+              205,
+              p - 43,
+              229,
+              p - 32,
+              250,
+              p - 23,
+              239,
+              p - 23,
+              280,
+              p + 23,
+              280,
+              p + 23,
+              239,
+              p + 32,
+              250,
+              p + 43,
+              229,
+              p + 19,
+              205,
+              p,
+              215,
+            );
+          } else if (i === 2) {
+            box(p - 35, 208, 70, 83, "#363557");
+            dot(p, 236, 21, a);
+            poly("#7595ad", p - 35, 285, p, 239, p + 35, 285);
+          } else {
+            dot(p, 240, 27, a);
+            dot(p, 240, 20, "#564871");
+            box(p - 2, 225, 4, 17, a);
+            box(p, 239, 12, 4, a);
+          }
+        }
+        box(x - 64, top + 88, 128, 223 - top, "#272947");
+        box(
+          x - 56,
+          top + 94,
+          112,
+          217 - top,
+          gradient(top + 94, 137, "#25263f", "#56617c"),
+        );
+        box(x - 2, top + 94, 4, 217 - top, "#23243c");
+        for (let k = -6; k <= 6; k++) dot(x + k * 31, top + 79, 4, "#fff1bf");
+        poly(a + "30", x - 184, 318, x + 184, 318, x + 260, 440, x - 250, 440);
+        box(x - 212, 310, 424, 7, a);
+        if (place === i) person(b, x, 386, 0.57);
+        if (step === i) {
+          dot(x, top - 26, 22, "#ffce60");
+          text("!", x, top - 17, 27, "#30243e");
+        }
+      }
+    }
+    function project() {
+      const b = brush($("screen")),
+        { box, dot, poly, gradient, text } = b,
+        start = performance.now();
+      function tick(now) {
+        const u = Math.min(1, (now - start) / 15000);
+        box(0, 0, 720, 405, gradient(0, 390, "#131637", "#725888", "#fc9775"));
+        dot(530, 168 - u * 68, 62, "#ffe3ac");
+        for (let j = 0; j < 65; j++)
+          dot((j * 79) % 720, (j * j * 23) % 155, 1 + (j % 2), "#fff9e1");
+        for (let j = 0; j < 12; j++)
+          poly(
+            "#393557",
+            j * 85 - 80,
+            291,
+            j * 85,
+            140 + ((j * 71) % 102),
+            j * 85 + 94,
+            291,
+          );
+        box(0, 283, 720, 122, gradient(283, 122, "#427197", "#12233c"));
+        for (let j = 0; j < 31; j++)
+          box(
+            502 + Math.sin(j * 21 + u * 36) * 25,
+            283 + j * 4,
+            65,
+            2,
+            "#ffcf9477",
+          );
+        let x = 850 * u - 60,
+          y = 310 + Math.sin(u * 25) * 4;
+        poly("#131e35", x - 55, y, x + 54, y, x + 28, y + 23, x - 33, y + 23);
+        box(x - 2, y - 98, 4, 100, "#ede7d7");
+        poly("#ffcf88", x + 3, y - 95, x + 3, y - 6, x + 46, y - 6);
+        poly("#f28868", x - 6, y - 73, x - 6, y - 6, x - 40, y - 6);
+        if (u < 0.18 || u > 0.88)
+          text(
+            u < 0.18 ? cinema.film[en] : t("终", "THE END"),
+            360,
+            190,
+            35,
+            "#fff6dc",
+          );
+        box(0, 400, 720 * u, 5, "#90ecd9");
+        if (u < 1) frame = requestAnimationFrame(tick);
+        else {
+          playing = false;
+          render();
+        }
+      }
+      frame = requestAnimationFrame(tick);
+    }
+
+    function button(parent, s, action, cls = "") {
+      const b = document.createElement("button");
+      b.textContent = s;
+      b.className = cls;
+      b.onclick = () => {
+        action();
+        render();
+      };
+      $(parent).append(b);
+      return b;
+    }
+    function act(s, fn, cls = "primary") {
+      return button("actions", s, fn, cls);
+    }
+    function travel(i) {
+      place = i;
+      confirming = false;
+      playing = false;
+      cancelAnimationFrame(frame);
+    }
+    function render() {
+      document.documentElement.lang = en ? "en" : "zh-CN";
+      const set = (id, s) => ($(id).textContent = s);
+      for (let id of ["places", "controls", "actions"]) $(id).replaceChildren();
+      set("score", "◉ " + coins() + t(" 金币", " coins"));
+      set("lang", t("English", "中文"));
+      set("title", spec.title[en]);
+      set("status", quest.name[en] + "　" + step + " / 3");
+      set(
+        "notice",
+        t(
+          "离线演示 · 金币不可提现 · 无真实付款、配送或电影授权",
+          "Offline demo · No cash value, payments, deliveries or licensed streams",
+        ),
+      );
+      set("reset", t("重新开始", "Start over"));
+      const names = [
+        t("商场前台", "Lobby"),
+        t("试衣间", "Studio"),
+        t("电影院", "Cinema"),
+      ];
+      names.forEach((s, i) => {
+        let d = document.createElement("div");
+        $("places").append(d);
+        d.append(
+          button("places", s, () => travel(i), i === place ? "active" : ""),
+        );
+      });
+      $("avatar").hidden = place !== 1;
+      $("screen").hidden = place !== 2 || !ticket;
+      city();
+      function copy(a, b, c) {
+        set("label", a);
+        set("heading", b);
+        set("desc", c);
+      }
+      if (place === step) {
+        const lines = [
+          t(
+            "放映师小岚丢了今晚首映的胶片。服装店刚打来电话，说在一件夹克里找到了取件单。能帮她跑一趟吗？",
+            "Projectionist Lan lost tonight’s print. The tailor found a claim slip in a jacket. Can you pick up the reel?",
+          ),
+          t(
+            "店员把胶片从寄存柜里拿了出来。赶在灯光熄灭前，把它送到隔壁影院。",
+            "The tailor retrieved the reel from the lockers. Bring it next door before the lights dim.",
+          ),
+          t(
+            "小岚正在检票口等你。把胶片交给她，首映就能准时开始。",
+            "Lan is waiting at the ticket desk. Hand over the reel so the premiere can start on time.",
+          ),
+        ];
+        copy(
+          t("支线任务", "Side quest") + "　·　+" + quest.coins + " ◉",
+          quest.name[en],
+          lines[step],
+        );
+        act(
+          [
+            t("接单，前往服装店", "Accept & visit studio"),
+            t("取胶片，前往影院", "Collect & go to cinema"),
+            t("交付胶片，领取金币", "Deliver & collect coins"),
+          ][step],
+          () => {
+            step++;
+            if (step < 3) travel(step);
+          },
+        );
+      } else if (place === 0) {
+        copy(
+          t("商场前台", "Information"),
+          step === 3 ? t("首映顺利开场", "The show is on") : quest.name[en],
+          step === 3
+            ? t(
+                "小岚为你留了一枚纪念章。兑换后可在试衣间查看。",
+                "Lan saved a commemorative pin for you. View it in the studio after redeeming.",
+              )
+            : t(
+                "回到标记处继续任务，购物和观影均为自选。",
+                "Follow the marker to continue. Shopping and viewing are optional.",
+              ),
+        );
+        if (step !== 3) act(t("继续任务", "Continue"), () => travel(step));
+      } else if (place === 1) {
+        copy(
+          t("虚拟试穿 · 示意图", "Virtual fitting · illustration"),
+          shop.product[en] + "　" + cash(shop.priceFen),
+          t(
+            "选择颜色和尺码，查看角色外观。实际合身程度以商家尺码表为准。",
+            "Choose color and size. This preview cannot predict real fit.",
+          ),
+        );
+      } else {
+        copy(
+          t("原创短片 · 15 秒", "Original short · 15 seconds"),
+          cinema.film[en],
+          t("线上票 ", "Online ") +
+            cash(cinema.onlineFen) +
+            t("　影厅参考票价 ", "　Illustrative hall price ") +
+            cash(cinema.hallFen),
+        );
+      }
+      if (place === 1) {
+        const b = brush($("avatar"));
+        b.c.clearRect(0, 0, 300, 380);
+        person(b, 150, 348, 1.28);
+        const hue = [
+          t("柿橙", "Orange"),
+          t("松绿", "Teal"),
+          t("紫藤", "Violet"),
+        ];
+        shop.colors.forEach((v, i) => {
+          let el = button(
+            "controls",
+            "",
+            () => {
+              color = i;
+              confirming = false;
+            },
+            "swatch" + (i === color ? " active" : ""),
+          );
+          el.style.background = v;
+          el.title = hue[i];
+          el.setAttribute("aria-label", hue[i]);
+          el.setAttribute("aria-pressed", i === color);
+        });
+        shop.sizes.forEach((v, i) =>
+          button(
+            "controls",
+            v,
+            () => {
+              size = i;
+              confirming = false;
+            },
+            size === i ? "active" : "",
+          ),
+        );
+        const summary =
+          shop.product[en] +
+          " · " +
+          hue[color] +
+          " / " +
+          shop.sizes[size] +
+          " · " +
+          cash(shop.priceFen);
+        if (order) {
+          set(
+            "desc",
+            t(
+              "模拟订单已生成，未扣款、未发货。",
+              "Demo order created. No payment or shipment. ",
+            ) +
+              shop.product[en] +
+              " · " +
+              hue[order.color] +
+              " / " +
+              shop.sizes[order.size] +
+              " · " +
+              cash(shop.priceFen),
+          );
+          act(t("清除模拟订单", "Clear demo order"), () => (order = null), "");
+        } else if (confirming) {
+          copy(
+            t("模拟实物订单", "Mock physical order"),
+            summary,
+            t(
+              "配送至虚构收件点 A。此操作只在当前页面生成订单预览。",
+              "Deliver to fictional stop A. This creates a local preview only.",
+            ),
+          );
+          act(t("确认模拟下单", "Confirm demo order"), () => {
+            order = { color, size };
+            confirming = false;
+          });
+          act(t("取消", "Cancel"), () => (confirming = false), "");
+        } else
+          act(
+            t("模拟购买 ", "Mock order ") + cash(shop.priceFen),
+            () => (confirming = true),
+            "",
+          );
+      }
+      if (place === 2) {
+        if (!ticket && !confirming)
+          act(
+            t("模拟购票 ", "Mock ticket ") + cash(cinema.onlineFen),
+            () => (confirming = true),
+            "",
+          );
+        else if (!ticket) {
+          copy(
+            t("模拟购票", "Mock ticket"),
+            cinema.film[en] + " · " + cash(cinema.onlineFen),
+            t(
+              "仅限本次页面会话，确认后可播放原创短片。",
+              "Watch the original short during this page session.",
+            ),
+          );
+          act(t("确认领取模拟票", "Confirm demo ticket"), () => {
+            ticket = true;
+            confirming = false;
+          });
+          act(t("取消", "Cancel"), () => (confirming = false), "");
+        } else {
+          if (!playing) {
+            const b = brush($("screen"));
+            b.box(0, 0, 720, 405, "#292841");
+            b.dot(360, 155, 65, "#ffdfb3");
+            b.text(cinema.film[en], 360, 290, 32, "white");
+          }
+          act(playing ? t("停止", "Stop") : t("播放短片", "Play short"), () => {
+            if (playing) {
+              cancelAnimationFrame(frame);
+              playing = false;
+            } else {
+              playing = true;
+              project();
+            }
+          });
+        }
+      }
+      if (step === 3 && !badge)
+        act(
+          t("兑换限定徽章", "Get a souvenir pin") +
+            " −" +
+            spec.badgeCoins +
+            " ◉",
+          () => {
+            if (coins() >= spec.badgeCoins) badge = true;
+          },
+          "",
+        );
+      if (badge)
+        set("status", t("★ 首映纪念章已佩戴", "★ Premiere pin equipped"));
+    }
+    $("lang").onclick = () => {
+      en = 1 - en;
+      render();
+    };
+    $("reset").onclick = () => {
+      travel(0);
+      step = color = 0;
+      size = 1;
+      badge = ticket = false;
+      order = null;
+      render();
+    };
+    render();
+  </script>
+</html>

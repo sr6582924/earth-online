@@ -34,6 +34,10 @@ python -m unittest discover -s tests -v
 
 对照[西区](examples/west.json)和[东区](examples/east.json)，两者共用一条经线边界。可将一个证据标签改为未定义的值，再运行测试观察校验失败。提交前请恢复示例。示例仅包含元数据。
 
+## 试玩星港广场
+
+[离线样例](web/README.zh-CN.md)让你在二维商场中完成任务赚取游戏金币、试穿夹克、模拟下单和购票观看原创短片。[互动扩展](docs/experiences.zh-CN.md)把活动与建筑关联。仅限本地演示，无真实交易、物流或商业影片。
+
 ## 分布式场景节点
 
 每个节点可以只提供一个街区。按[场景节点协议](docs/scene-node.zh-CN.md)托管静态文件，或运行[开源参考程序](server/README.zh-CN.md)。在仓库根目录执行 `python -m server.scene_node demo`，体验两个相邻区域和一个备用节点。原型使用手动指定的源站和摘要，暂无公共网络或链上确认。
