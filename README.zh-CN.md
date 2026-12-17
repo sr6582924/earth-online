@@ -1,21 +1,33 @@
 [English](README.md) · **简体中文**
 
-# Earth Online
+# Earth Online — 开放的数字地球镜像
 
-**同一个地球，人人共建，人人共享。**
+**一个地球，一套开放协议，无限个世界。**
+
+Earth Online 希望由全球社区共同建设和维护一个 **1:1 真实比例的数字地球镜像（Digital Earth Mirror）**，为不同应用提供开放、分布式的三维空间基础设施。居民可以借助 AI 建设自己的街区，独立节点负责托管成果，开发者可以在历史课堂、游戏和机器人仿真中复用同一批建筑。
+
+[项目愿景](docs/vision.zh-CN.md) · [技术架构](ARCHITECTURE.zh-CN.md) · [Earth World Protocol（EWP）](docs/ewp.zh-CN.md) · [八阶段路线图](ROADMAP.zh-CN.md) · [贡献指南](CONTRIBUTING.zh-CN.md)
+
+## 目前能体验什么？
+
+| 状态 | 范围 |
+| --- | --- |
+| 本地原型已实现 | 两个合成区域、结构校验、单模型传输与故障切换、投票模拟、离线二维商场 |
+| 正在设计 | EWP、[AI 世界构建器](agent/README.zh-CN.md)、[分布式存储与动态路由](docs/distribution.zh-CN.md)，目前均为设计草案 |
+| 长期目标 | 持续更新的地球镜像、[独立世界实例](docs/worlds.zh-CN.md)、自动发现节点与全球流式加载 |
+
+公共上传服务、自动重建流水线、三维地球查看器和链上服务均未上线。请勿提交真实采集素材。[容量估算](docs/capacity.zh-CN.md)使用假设场景，不代表已部署的网络规模。
+
+**一个地球，由所有人共同建设，向所有人开放。**
 
 *拍下它，描述它，让 AI 建造它。*
 
-Earth Online 希望让全球社区共同建设一个连续、可交互的三维地球。我们借鉴 OpenStreetMap 的协作方式，把贡献范围扩展到可复用的三维场景。居民可以独立建设自己的街区，检查 AI 推测的部分，再与相邻街区拼接。
-
-> **当前处于设计阶段。** 仓库包含技术提案、JSON Schema 草案、合成示例和项目检查。上传服务、自动重建流水线、三维查看器和在线世界均未实现。请勿提交真实采集素材。
-
-[路线图](ROADMAP.zh-CN.md) · [技术架构](ARCHITECTURE.zh-CN.md) · [世界协议](docs/world-protocol.zh-CN.md) · [投票治理](docs/governance.zh-CN.md) · [贡献指南](CONTRIBUTING.zh-CN.md) · [智能体指南](AGENTS.zh-CN.md)
-
 ## 从一张照片到一条街道
 
+拟议的流程借鉴 OpenStreetMap 的社区制图方式与 GitHub 的改动评审机制。
+
 1. **描述地点。** 计划让贡献者提供有权使用的照片、视频、GPS 观测和简短说明。处理前先清除敏感元数据并记录授权。
-2. **生成候选模型。** 计划由智能体编排重建工具，输出带地理定位的建筑。照片可见的正面和 AI 推测的背面会分别标注证据来源。
+2. **生成候选模型。** 拟由 Codex 编排任务、Blender 生成带地理定位的几何模型、Unreal Engine 5 提供交互审核，其他模型和引擎也可以实现相同步骤。照片可见的正面和 AI 推测的背面会分别标注证据来源。
 3. **人工审核。** 贡献者检查不确定的几何细节，微调位置，确认哪些资产可以共享。
 4. **连接街区。** 计划通过空间检查识别重叠、提交冲突供审核并生成可流式加载的瓦片。在授权允许时，开发者可将场景用于游戏、机器人训练、自动驾驶仿真、虚拟现实和影视制作。
 
@@ -52,7 +64,7 @@ python -m unittest discover -s tests -v
 | 交换与加载 | glTF / GLB、3D Tiles、Cesium |
 | 客户端和服务 | Unreal Engine 5、CesiumJS、WebGPU、Python / Rust |
 
-[技术架构](ARCHITECTURE.zh-CN.md)允许替换模型和引擎。[世界描述协议](docs/world-protocol.zh-CN.md)拟作为各个分支和独立部署之间的交换规范。
+[技术架构](ARCHITECTURE.zh-CN.md)允许替换模型和引擎。[区域清单](docs/world-protocol.zh-CN.md)描述一次修订，[EWP](docs/ewp.zh-CN.md)提议如何在独立部署之间查找和交换它。
 
 ## 地图版本如何入选
 
@@ -60,7 +72,7 @@ python -m unittest discover -s tests -v
 
 ## 参与建设
 
-从[首批任务](docs/starter-issues.zh-CN.md)中选择一个小改动，说明如何验证结果，并遵循[贡献指南](CONTRIBUTING.zh-CN.md)与[行为准则](CODE_OF_CONDUCT.zh-CN.md)。敏感问题请按[安全政策](SECURITY.zh-CN.md)私下报告。
+从[首批任务](docs/starter-issues.zh-CN.md)中选择一个小改动，说明如何验证结果，并遵循[贡献指南](CONTRIBUTING.zh-CN.md)与[行为准则](CODE_OF_CONDUCT.zh-CN.md)。使用智能体参与时请阅读[智能体指南](AGENTS.zh-CN.md)。敏感问题请按[安全政策](SECURITY.zh-CN.md)私下报告。
 
 ## 复用与署名
 

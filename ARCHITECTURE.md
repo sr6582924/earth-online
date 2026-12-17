@@ -1,14 +1,32 @@
 **English** · [简体中文](ARCHITECTURE.zh-CN.md)
 
-# Proposed architecture
+# Global distributed architecture
 
 The [manifest draft](docs/world-protocol.md), fixtures, checks and a [scene node prototype](docs/scene-node.md) exist. The web folder includes a 2D interactive prototype. Remaining components are planned.
+
+## How the pieces fit
+
+The [Digital Earth Mirror](docs/vision.md) would be a sequence of reviewed spatial snapshots. The proposed [Earth World Protocol (EWP)](docs/ewp.md) connects independent producers, hosts and consumers. Each deployment can choose its own trust policy and tools.
+
+| Boundary | Inputs and outputs | Failure policy |
+| --- | --- | --- |
+| [AI World Builder](agent/README.md) | Permitted captures → candidate geometry, evidence and diagnostics | Request missing measurements. Keep unapproved material private. |
+| Spatial integration | Candidate plus neighbors → compatible regional revisions | Stop on a stale base or unresolved seam. |
+| Publication and governance | Approved revision → snapshot and exact package hashes | Recheck authority and withdrawals. Preserve the last safe release. |
+| [Storage and routing](docs/distribution.md) | Spatial demand and hashes → verified local assets | Try independent mirrors, reduce detail or show a gap. |
+| [World instances](docs/worlds.md) | Snapshot plus private changes → application-specific simulation | Isolate edits, credentials and runtime authority by instance. |
+
+### Reuse and procedural generation
+
+A forest tile could reference a species library by digest and store each tree's position, height, rotation and seed. Record generator version and provenance. A measured trunk position does not make generated foliage observed. Support a baked fallback when a client cannot reproduce the generator. Never execute arbitrary code supplied by a mirror.
+
+Use shared meshes and materials for street furniture, ordinary buildings and vehicles. Explore procedural surfaces for oceans, grassland, deserts, snow and rocks. Preserve distinctive landmarks, historic buildings and unique terrain as dedicated high-resolution assets when licensed. Deduplicate identical bytes across regions without erasing usage-specific rights. Measure visual error and runtime costs alongside the [storage scenarios](docs/capacity.md).
 
 ## Module map
 
 | Directory | Responsibility |
 | --- | --- |
-| [agent](agent/) | Plan jobs through interchangeable model providers and MCP tools. |
+| [agent](agent/README.md) | Plan jobs through interchangeable model providers and MCP tools. |
 | [blender](blender/) | Turn reconstruction outputs into editable geometry and export GLB. |
 | [unreal](unreal/) | Import reviewed scenes into Unreal Engine 5 for interactive playback. |
 | [reconstruction](reconstruction/) | Compare photogrammetry and Gaussian splatting on licensed inputs. |

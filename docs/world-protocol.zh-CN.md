@@ -2,6 +2,8 @@
 
 # 世界描述协议 · 0.1 草案
 
+本页定义 [Earth World Protocol（EWP）提案](ewp.zh-CN.md)引用的区域清单。0.1 仅为清单的版本号。
+
 每份 UTF-8 编码的 JSON 文档描述一个区域的一次修订。[JSON Schema](../schema/region.schema.json)定义交换结构。未知字段与未知版本均无法通过校验。不兼容的版本变更应提供迁移示例。
 
 | 字段 | 约定 |

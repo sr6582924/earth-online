@@ -2,6 +2,8 @@
 
 # World description protocol · 0.1 draft
 
+This page defines the region manifest used by the [Earth World Protocol (EWP) proposal](ewp.md). Version 0.1 applies only to this manifest.
+
 Each UTF-8 JSON document describes one region revision. The [schema](../schema/region.schema.json) defines the wire shape. Unknown fields and versions fail validation. Breaking revisions should include migration examples.
 
 | Field | Contract |
