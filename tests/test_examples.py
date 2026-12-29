@@ -39,6 +39,20 @@ class ExampleTests(unittest.TestCase):
         left, bottom, _, top = self.east["bounds"]
         self.assertEqual((edge, south, north), (left, bottom, top))
 
+    def test_invalid_region_paths(self):
+        west, south, east, _ = self.west["bounds"]
+        cases = (
+            ({"bounds": [west, south, east, 91]}, "$.bounds[3]", "maximum"),
+            ({"version": "9.9"}, "$.version", "const"),
+            # Unexpected keys are reported on the containing object. / 额外字段的错误位置为所属对象。
+            ({"extra": True}, "$", "additionalProperties"),
+        )
+        for change, path, rule in cases:
+            with self.subTest(change=change):
+                region = {**self.west, **change}
+                errors = self.validator.iter_errors(region)
+                self.assertEqual([(e.json_path, e.validator) for e in errors], [(path, rule)])
+
     def test_invalid_evidence(self):
         self.west["features"][0]["evidence"] = "unclear"
         self.assertFalse(self.validator.is_valid(self.west))
