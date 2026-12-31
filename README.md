@@ -8,7 +8,7 @@ Earth Online aims to build a **1:1 Digital Earth Mirror** maintained by a global
 
 [Vision](docs/vision.md) · [Architecture](ARCHITECTURE.md) · [Earth World Protocol (EWP)](docs/ewp.md) · [Eight-stage roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
-**[Project homepage](docs/index.html)** · [Download the repository ZIP](https://github.com/sr6582924/earth-online/archive/refs/heads/main.zip), extract it and open `docs/index.html` to rotate the globe and explore the architecture and roadmap offline. GitHub shows the HTML source.
+**[Visit the project website](https://sr6582924.github.io/earth-online/?lang=en)** · For offline access, [download the repository ZIP](https://github.com/sr6582924/earth-online/archive/refs/heads/main.zip), extract it and open `docs/index.html`.
 
 ## What can I try today?
 
