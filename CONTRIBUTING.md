@@ -4,6 +4,8 @@
 
 Choose a [starter task](docs/starter-issues.md) or propose a change. Search existing issues first. Comment with your intended scope so others can coordinate. Use Discussions for exploratory questions when available.
 
+You can also email suggestions to [sr6582924sr@gmail.com](mailto:sr6582924sr@gmail.com). Tell us what you are trying to do and what would help. For vulnerabilities or sensitive data, follow the [security policy](SECURITY.md).
+
 1. Fork the repository, clone your fork and branch from main.
 2. Follow the [local test instructions](README.md). A virtual environment created with `python -m venv .venv` keeps dependencies isolated.
 3. Keep changes focused. For protocol changes, include a compatibility note, positive and negative fixtures and updated documentation. Keep English and Simplified Chinese documentation in sync.

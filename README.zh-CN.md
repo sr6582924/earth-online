@@ -74,6 +74,8 @@ python -m unittest discover -s tests -v
 
 从[首批任务](docs/starter-issues.zh-CN.md)中选择一个小改动，说明如何验证结果，并遵循[贡献指南](CONTRIBUTING.zh-CN.md)与[行为准则](CODE_OF_CONDUCT.zh-CN.md)。使用智能体参与时请阅读[智能体指南](AGENTS.zh-CN.md)。敏感问题请按[安全政策](SECURITY.zh-CN.md)私下报告。
 
+欢迎把你对 Earth Online 的建议发到 [sr6582924sr@gmail.com](mailto:sr6582924sr@gmail.com)。
+
 ## 复用与署名
 
 原创代码和文档采用 [Apache-2.0](LICENSE)（[中文参考译文](docs/apache-2.0.zh-CN.md)）。地图数据库、采集素材、纹理和三维资产需要分别记录授权。商业使用、再分发和跨引擎复用均须符合相关条款。导入前请阅读[数据政策](docs/data-policy.zh-CN.md)。本项目独立运营。

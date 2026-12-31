@@ -74,6 +74,8 @@ The [governance proposal](docs/governance.md) uses shared task notices to reduce
 
 Start with the [starter tasks](docs/starter-issues.md). Pick a small change, explain how to verify it and follow the [contribution guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md). See the [agent guide](AGENTS.md) for automated contributions. Report sensitive concerns [privately](SECURITY.md).
 
+Have an idea for Earth Online? Email your suggestions to [sr6582924sr@gmail.com](mailto:sr6582924sr@gmail.com).
+
 ## Reuse and attribution
 
 Original code and documentation are under [Apache-2.0](LICENSE) ([中文参考译文](docs/apache-2.0.zh-CN.md)). Map databases, captures, textures and 3D assets need separate rights records. Commercial use, redistribution and cross-engine reuse depend on all applicable terms. See [data policy](docs/data-policy.md) before importing anything. This is an independent project.
