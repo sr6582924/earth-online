@@ -8,7 +8,7 @@ Earth Online 希望由全球社区共同建设和维护一个 **1:1 真实比例
 
 [项目愿景](docs/vision.zh-CN.md) · [技术架构](ARCHITECTURE.zh-CN.md) · [Earth World Protocol（EWP）](docs/ewp.zh-CN.md) · [八阶段路线图](ROADMAP.zh-CN.md) · [贡献指南](CONTRIBUTING.zh-CN.md)
 
-**[访问项目官网](https://sr6582924.github.io/earth-online/?lang=zh-CN)** · [下载仓库 ZIP](https://github.com/sr6582924/earth-online/archive/refs/heads/main.zip)，解压后打开 `docs/index.html` 也可离线浏览。
+**[访问项目官网](https://sr6582924.github.io/earth-online/)** · [下载仓库 ZIP](https://github.com/sr6582924/earth-online/archive/refs/heads/main.zip)，解压后打开 `docs/index.html` 也可离线浏览。
 
 ## 目前能体验什么？
 

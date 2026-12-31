@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Earth Online | Open-Source 3D Earth and AI Mapping</title>
+    <meta name="description" content="Explore Earth Online, a community-built 3D Earth project. Try distributed scene nodes, read the Earth World Protocol draft and contribute to AI-assisted mapping." />
+    <link rel="canonical" href="https://sr6582924.github.io/earth-online/en.html" />
+    <link rel="alternate" hreflang="zh-CN" href="https://sr6582924.github.io/earth-online/" />
+    <link rel="alternate" hreflang="en" href="https://sr6582924.github.io/earth-online/en.html" />
+    <link rel="alternate" hreflang="x-default" href="https://sr6582924.github.io/earth-online/" />
+    <meta name="theme-color" content="#060f17" />
+    <link rel="stylesheet" href="home.css" />
+    <script defer src="land.js"></script>
+    <script defer src="globe.js"></script>
+    <script defer src="home.js"></script>
+  </head>
+  <body id="top">
+    <header>
+      <div class="wrap bar">
+        <a href="#top" class="brand"
+          ><svg
+            width="36"
+            height="36"
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+          >
+            <circle cx="20" cy="20" r="15" />
+            <g transform="rotate(-30 20 20)">
+              <ellipse cx="20" cy="20" rx="7" ry="15" />
+              <ellipse cx="20" cy="20" rx="20" ry="6" />
+              <path d="M8 11Q20 15 32 11 M8 29Q20 25 32 29" />
+            </g></svg
+          >Earth Online</a
+        >
+        <nav>
+          <a href="#vision"><span>Vision</span></a
+          ><a href="#design"><span>Architecture</span></a
+          ><a href="#roadmap"><span>Roadmap</span></a
+          ><a href="#join"><span>Contribute</span></a>
+        </nav>
+        <div class="tools">
+          <a id="lang" lang="zh-CN" hreflang="zh-CN" href="./">中文</a
+          ><a href="https://github.com/sr6582924/earth-online" class="repo"
+            ><svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M9 22v-4c-5 1-5-2-7-3m13 7v-3.5c0-1.4-.4-2.3-1-2.8 3.7-.4 7.5-1.8 7.5-7a5.5 5.5 0 0 0-1.6-4c.2-.8.3-2.3-.2-3.4 0 0-1.4-.4-4.4 1.6a14 14 0 0 0-6.6 0c-3-2-4.4-1.6-4.4-1.6-.5 1.1-.4 2.6-.2 3.4a5.5 5.5 0 0 0-1.6 4c0 5.2 3.8 6.6 7.5 7-.6.5-1 1.4-1 2.8"
+              /></svg
+            >GitHub</a
+          >
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="hero wrap">
+        <div class="intro">
+          <div class="eyebrow">
+            <b></b
+            ><span>THE OPEN DIGITAL MIRROR OF EARTH</span>
+          </div>
+          <h1>Earth Online</h1>
+          <h2>
+            <span>One Earth. One Open Protocol. Infinite Worlds.</span>
+          </h2>
+          <p>
+            <span>Earth Online is an open-source 3D Earth project. Our goal is a 1:1 digital mirror built by people everywhere, one street at a time. Use AI to map a place, host a scene or build your own world on shared data.</span>
+          </p>
+          <div class="actions">
+            <a href="#vision" class="btn"
+              ><span>Explore the project</span> <i>↓</i></a
+            ><a
+              class="btn alt"
+              data-doc="README"
+              href="https://github.com/sr6582924/earth-online/blob/main/README.md"
+              ><span>Documentation</span> <i>↗</i></a
+            >
+          </div>
+        </div>
+        <figure>
+          <canvas
+            id="globe"
+            tabindex="0"
+            width="720"
+            height="720"
+            role="img"
+            aria-label="Illustrative globe. Drag or use arrow keys to rotate."
+          ></canvas>
+          <figcaption>
+            <button id="reset">
+              <i>↺</i> <span>Reset view</span></button
+            ><span id="pos"></span
+            ><span>Drag to rotate · Illustrative links</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="band">
+        <div class="wrap row">
+          <span class="flag"
+            ><span>Project status</span></span
+          ><span
+            ><span>The node prototype runs locally. Our first goal is a seamless walk across two independently built blocks.</span></span
+          ><a href="#roadmap"><span>Roadmap</span> ↓</a>
+        </div>
+      </div>
+      <section id="vision" class="wrap">
+        <div class="eyebrow">01　/　VISION</div>
+        <h2>
+          <span>From one street to a whole planet</span>
+        </h2>
+        <p class="lead">
+          <span>Imagine two neighbors documenting opposite ends of a bridge. AI helps reconstruct the deck. The community checks that both paths connect. After review, others can reuse the bridge in their projects.</span>
+        </p>
+        <a
+          class=""
+          data-doc="docs/vision"
+          href="https://github.com/sr6582924/earth-online/blob/main/docs/vision.md"
+          ><span>Read the vision</span> <i>↗</i></a
+        >
+      </section>
+      <section id="design" class="wrap">
+        <div class="eyebrow">02　/　ARCHITECTURE</div>
+        <h2><span>How it fits together</span></h2>
+        <div class="cards">
+          <article>
+            <div class="row">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.45"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M3 20V7l9-5 9 5v13l-9 3zM3 7l9 5 9-5M12 12v11M7 5l10 5v5"
+                /></svg
+              ><small><span>Proposal</span></small>
+            </div>
+            <h3><span>AI-assisted building</span></h3>
+            <p>
+              <span>Turn permitted photos and descriptions into candidate buildings. Contributors would check placement and flag inferred details.</span>
+            </p>
+            <a
+              class=""
+              data-doc="agent/README"
+              href="https://github.com/sr6582924/earth-online/blob/main/agent/README.md"
+              ><span>Builder design</span> <i>↗</i></a
+            >
+          </article>
+          <article>
+            <div class="row">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.45"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M5 7a3 3 0 1 0 0-6 3 3 0 0 0 0 6M19 14a3 3 0 1 0 0-6 3 3 0 0 0 0 6M5 23a3 3 0 1 0 0-6 3 3 0 0 0 0 6M5 7v10M8 5l8 5M8 19l8-6"
+                /></svg
+              ><small><span>Local prototype</span></small>
+            </div>
+            <h3><span>Distributed hosting</span></h3>
+            <p>
+              <span>A host can serve one block. The local prototype verifies model files and switches replicas when the first host fails.</span>
+            </p>
+            <a
+              class=""
+              data-doc="server/README"
+              href="https://github.com/sr6582924/earth-online/blob/main/server/README.md"
+              ><span>Run a node</span> <i>↗</i></a
+            >
+          </article>
+          <article>
+            <div class="row">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.45"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+              >
+                <path
+                  d="M12 2 1 8l11 6 11-6zM1 12l11 6 11-6M1 16l11 6 11-6"
+                /></svg
+              ><small><span>Proposal</span></small>
+            </div>
+            <h3>
+              <span>Independent worlds</span>
+            </h3>
+            <p>
+              <span>One bridge could appear in a history lesson, game or robot simulation. Each application would keep its own rules and edits.</span>
+            </p>
+            <a
+              class=""
+              data-doc="docs/worlds"
+              href="https://github.com/sr6582924/earth-online/blob/main/docs/worlds.md"
+              ><span>World design</span> <i>↗</i></a
+            >
+          </article>
+        </div>
+        <div class="row protocol">
+          <h3>Earth World Protocol</h3>
+          <p>
+            <span>EWP proposes how independent engines could describe, locate and verify the same scenes.</span>
+          </p>
+          <a
+            class=""
+            data-doc="docs/ewp"
+            href="https://github.com/sr6582924/earth-online/blob/main/docs/ewp.md"
+            ><span>Read draft</span> <i>↗</i></a
+          >
+        </div>
+      </section>
+      <section id="roadmap" class="wrap split">
+        <div>
+          <div class="eyebrow">03　/　ROADMAP</div>
+          <h2><span>Eight stages</span></h2>
+          <p>
+            <span>These are planned milestones. Expand each stage for details.</span>
+          </p>
+          <a
+            class=""
+            data-doc="ROADMAP"
+            href="https://github.com/sr6582924/earth-online/blob/main/ROADMAP.md"
+            ><span>Full roadmap</span> <i>↗</i></a
+          >
+        </div>
+        <div>
+          <details open>
+            <summary>
+              <em>01</em
+              ><span>Two connected blocks</span>
+            </summary>
+            <p>
+              <span>Build from two permitted photo sets, align both blocks and walk across the seam to check geometry and collisions.</span>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <em>02</em
+              ><span>Shared assets and revisions</span>
+            </summary>
+            <p>
+              <span>Reuse models and materials. Resolve conflicting edits to a shared boundary and test rollback.</span>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <em>03</em><span>Distributed delivery</span>
+            </summary>
+            <p>
+              <span>Discover independent hosts, stream visible tiles and recover from outages.</span>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <em>04</em
+              ><span>AI-assisted contributions</span>
+            </summary>
+            <p>
+              <span>Let contributors submit photos and descriptions, preview a reconstruction and approve its publication.</span>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <em>05</em><span>City pilot</span>
+            </summary>
+            <p>
+              <span>Measure accuracy, loading speed, storage and maintenance in a licensed urban pilot.</span>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <em>06</em><span>Global distribution</span>
+            </summary>
+            <p>
+              <span>Connect regional networks and measure recovery, reporting simulations separately from real hosts.</span>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <em>07</em
+              ><span>Living mirror and multiple worlds</span>
+            </summary>
+            <p>
+              <span>Review incremental updates from observations and verify reuse across engines and independent worlds.</span>
+            </p>
+          </details>
+          <details>
+            <summary>
+              <em>08</em
+              ><span>Open global infrastructure</span>
+            </summary>
+            <p>
+              <span>Enable independent clients, networks and compatible forks using public specifications.</span>
+            </p>
+          </details>
+        </div>
+      </section>
+      <section id="join" class="wrap">
+        <div class="eyebrow">04　/　COMMUNITY</div>
+        <h2>
+          <span>Build Earth Online together</span>
+        </h2>
+        <p>
+          <span>Start by testing a region manifest, improving the docs or designing a modeling tool. Use synthetic examples and keep real captures private.</span>
+        </p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/sr6582924/earth-online/issues"
+            ><span>Browse issues</span> <i>↗</i></a
+          ><a
+            class="btn alt"
+            data-doc="CONTRIBUTING"
+            href="https://github.com/sr6582924/earth-online/blob/main/CONTRIBUTING.md"
+            ><span>Contribution guide</span> <i>↗</i></a
+          >
+        </div>
+        <p>
+          <span>Ideas and feedback</span>　<a
+            href="mailto:sr6582924sr@gmail.com"
+            >sr6582924sr@gmail.com</a
+          >
+        </p>
+      </section>
+    </main>
+    <footer class="wrap row">
+      <a href="#top" class="brand"
+        ><svg
+          width="36"
+          height="36"
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+        >
+          <circle cx="20" cy="20" r="15" />
+          <g transform="rotate(-30 20 20)">
+            <ellipse cx="20" cy="20" rx="7" ry="15" />
+            <ellipse cx="20" cy="20" rx="20" ry="6" />
+            <path d="M8 11Q20 15 32 11 M8 29Q20 25 32 29" />
+          </g></svg
+        >Earth Online</a
+      ><small
+        ><span>Land outlines</span> ·
+        <a href="https://www.naturalearthdata.com/about/terms-of-use/"
+          >Natural Earth</a
+        ></small
+      ><a href="https://github.com/sr6582924/earth-online/blob/main/LICENSE"
+        >Apache-2.0</a
+      ><a href="#top"><span>Back to top</span> ↑</a>
+    </footer>
+  </body>
+</html>

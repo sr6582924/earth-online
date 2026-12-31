@@ -6,6 +6,10 @@ Extract the project and open [docs/index.html](../docs/index.html). Switch langu
 
 The globe samples [land outlines](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson) at half-degree latitude intervals from [public-domain Natural Earth data](https://www.naturalearthdata.com/about/terms-of-use/). Nodes and links are illustrative.
 
+## Search and localization
+
+The [Chinese homepage](../docs/index.html) and [English homepage](../docs/en.html) have distinct URLs and reciprocal language links. Edit the Chinese page and its data-en translations, then run `python web/build_en.py` at the repository root. Keep both pages alongside the static assets. The [sitemap](../docs/sitemap.xml) lists the two canonical URLs.
+
 ## Starport Plaza · offline prototype
 
 Download and extract the repository, then open [plaza.html](plaza.html) directly. No login, server or dependencies are required. GitHub shows source only. Switch languages at the top right. Select any of the three destinations to move.

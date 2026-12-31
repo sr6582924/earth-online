@@ -6,6 +6,10 @@
 
 地球使用 [Natural Earth 公共领域数据](https://www.naturalearthdata.com/about/terms-of-use/)，由[陆地轮廓](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson)按半度纬度间隔采样。节点与连线仅作示意。
 
+## 搜索与多语言
+
+[中文主页](../docs/index.html)和[英文主页](../docs/en.html)各有独立网址，并互相标记语言版本。修改中文页及其中的 data-en 译文后，在仓库根目录运行 `python web/build_en.py`，将两份页面与静态资源保存在同一目录。[站点地图](../docs/sitemap.xml)列出两个规范网址。
+
 ## 星港广场 · 离线互动原型
 
 下载仓库并解压后，双击 [plaza.html](plaza.html)。无需登录、服务器或安装依赖。GitHub 文件页只显示源码。界面右上角可以切换语言。点击三个地点切换场景。
