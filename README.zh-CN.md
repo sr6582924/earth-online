@@ -8,11 +8,13 @@ Earth Online 希望由全球社区共同建设和维护一个 **1:1 真实比例
 
 [项目愿景](docs/vision.zh-CN.md) · [技术架构](ARCHITECTURE.zh-CN.md) · [Earth World Protocol（EWP）](docs/ewp.zh-CN.md) · [八阶段路线图](ROADMAP.zh-CN.md) · [贡献指南](CONTRIBUTING.zh-CN.md)
 
+**[项目主页](docs/index.html)** · [下载仓库 ZIP](https://github.com/sr6582924/earth-online/archive/refs/heads/main.zip)，解压后双击 `docs/index.html`，即可离线旋转地球、了解架构和浏览路线图。GitHub 文件页仅显示源码。
+
 ## 目前能体验什么？
 
 | 状态 | 范围 |
 | --- | --- |
-| 本地原型已实现 | 两个合成区域、结构校验、单模型传输与故障切换、投票模拟、离线二维商场 |
+| 本地原型已实现 | 两个合成区域、结构校验、单模型传输与故障切换、投票模拟、双语项目主页 |
 | 正在设计 | EWP、[AI 世界构建器](agent/README.zh-CN.md)、[分布式存储与动态路由](docs/distribution.zh-CN.md)，目前均为设计草案 |
 | 长期目标 | 持续更新的地球镜像、[独立世界实例](docs/worlds.zh-CN.md)、自动发现节点与全球流式加载 |
 
@@ -45,10 +47,6 @@ python -m unittest discover -s tests -v
 ```
 
 对照[西区](examples/west.json)和[东区](examples/east.json)，两者共用一条经线边界。可将一个证据标签改为未定义的值，再运行测试观察校验失败。提交前请恢复示例。示例仅包含元数据。
-
-## 试玩星港广场
-
-[离线样例](web/README.zh-CN.md)让你在二维商场中完成任务赚取游戏金币、试穿夹克、模拟下单和购票观看原创短片。[互动扩展](docs/experiences.zh-CN.md)把活动与建筑关联。仅限本地演示，无真实交易、物流或商业影片。
 
 ## 分布式场景节点
 

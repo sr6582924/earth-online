@@ -8,11 +8,13 @@ Earth Online aims to build a **1:1 Digital Earth Mirror** maintained by a global
 
 [Vision](docs/vision.md) · [Architecture](ARCHITECTURE.md) · [Earth World Protocol (EWP)](docs/ewp.md) · [Eight-stage roadmap](ROADMAP.md) · [Contributing](CONTRIBUTING.md)
 
+**[Project homepage](docs/index.html)** · [Download the repository ZIP](https://github.com/sr6582924/earth-online/archive/refs/heads/main.zip), extract it and open `docs/index.html` to rotate the globe and explore the architecture and roadmap offline. GitHub shows the HTML source.
+
 ## What can I try today?
 
 | Status | Scope |
 | --- | --- |
-| Working locally | Two synthetic regions, schema checks, verified single-model transfers with failover, simulated ballots and an offline 2D mall |
+| Working locally | Two synthetic regions, schema checks, verified single-model transfers with failover, simulated ballots and a bilingual project homepage |
 | Design in progress | EWP, [AI World Builder](agent/README.md), [storage and routing](docs/distribution.md). These are design drafts. |
 | Long-term goals | A continuously updated mirror, [independent worlds](docs/worlds.md), automatic node discovery and global streaming |
 
@@ -45,10 +47,6 @@ python -m unittest discover -s tests -v
 ```
 
 Compare [west](examples/west.json) and [east](examples/east.json). They share one longitude boundary. Change an evidence label to an unknown value and rerun the tests to see the contract reject it. Restore the example before submitting changes. The examples contain metadata only.
-
-## Try Starport Plaza
-
-Use the [offline 2D mall](web/README.md) to earn game coins, try on a jacket, simulate an order and watch an original short with a mock ticket. The [experience extension](docs/experiences.md) associates activities with a building. No real payments, shipping or commercial streams are involved.
 
 ## Distributed scene nodes
 

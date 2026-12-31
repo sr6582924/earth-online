@@ -2,7 +2,7 @@
 
 # 八阶段开发路线图
 
-**当前状态。** [节点原型](server/README.zh-CN.md)、[离线商场](web/README.zh-CN.md)、结构检查和治理模拟已能在本地运行。正在设计的部分包括 [EWP](docs/ewp.zh-CN.md)、[AI 世界构建器](agent/README.zh-CN.md)与[动态路由](docs/distribution.zh-CN.md)。以下八个阶段均为计划中的验收目标，尚无阶段整体完成，也未承诺交付日期。
+**当前状态。** [节点原型](server/README.zh-CN.md)、[项目主页](web/README.zh-CN.md)、结构检查和治理模拟已能在本地运行。正在设计的部分包括 [EWP](docs/ewp.zh-CN.md)、[AI 世界构建器](agent/README.zh-CN.md)与[动态路由](docs/distribution.zh-CN.md)。以下八个阶段均为计划中的验收目标，尚无阶段整体完成，也未承诺交付日期。
 
 ## 1 · 两个相邻的真实比例街区
 

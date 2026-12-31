@@ -2,7 +2,7 @@
 
 # Roadmap · eight stages
 
-**Current state.** The [node prototype](server/README.md), [offline plaza](web/README.md), schema checks and governance simulations run locally. Design work covers [EWP](docs/ewp.md), the [AI World Builder](agent/README.md) and [routing](docs/distribution.md). The eight stages below are planned acceptance goals. No stage is declared complete and no delivery dates are promised.
+**Current state.** The [node prototype](server/README.md), [project homepage](web/README.md), schema checks and governance simulations run locally. Design work covers [EWP](docs/ewp.md), the [AI World Builder](agent/README.md) and [routing](docs/distribution.md). The eight stages below are planned acceptance goals. No stage is declared complete and no delivery dates are promised.
 
 ## 1 · Two neighboring blocks at real scale
 

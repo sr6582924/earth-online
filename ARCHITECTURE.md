@@ -34,7 +34,7 @@ Use shared meshes and materials for street furniture, ordinary buildings and veh
 | [validator](validator/) | Check manifests, spatial invariants and publication readiness. |
 | [integration](integration/) | Resolve overlaps, track revisions and build 3D Tiles. |
 | [server](server/) | Serve and verify small scene replicas. PostgreSQL and PostGIS review APIs are planned. |
-| [web](web/) | Offline [mall experiment](docs/experiences.md). CesiumJS and WebGPU are planned. |
+| [web](web/) | Bilingual homepage and separate [mall experiment](docs/experiences.md). CesiumJS and WebGPU are planned. |
 | [sdk](sdk/) | Read manifests and expose engine-independent scene access. |
 
 ## One reconstruction job
